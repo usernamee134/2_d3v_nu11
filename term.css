@@ -1,0 +1,103 @@
+/* базовая разметка; цвета и раскладка — в themes/*.css */
+:root {
+  --page: #111317; --bg: #16181d; --panel: #1c1f26; --line: #2a2e37;
+  --fg: #c9ccd3; --mut: #6c7280; --acc: #7dcfb6; --acc2: #89a7d9;
+  --dir: #89a7d9; --exe: #7dcfb6; --err: #e06c75; --sel: rgba(125,207,182,.25);
+  --b1: #e06c75; --b2: #e5c07b; --b3: #98c379; --b4: #56b6c2; --b5: #61afef; --b6: #c678dd;
+  --online: #23a55a; --idle: #f0b232; --dnd: #f23f43; --offline: #80848e;
+  --font: "JetBrains Mono", "JetBrainsMono Nerd Font", "Fira Code", "Cascadia Code", ui-monospace, Consolas, "Liberation Mono", monospace;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--page); color: var(--fg); font-family: var(--font); font-size: 15px; line-height: 1.55; padding: 28px 20px; }
+::selection { background: var(--sel); }
+
+#app {
+  max-width: 1100px; margin: 0 auto; height: calc(100vh - 56px);
+  display: grid; grid-template-columns: 1fr; grid-template-rows: auto auto 1fr;
+  grid-template-areas: "bar" "btns" "term";
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.bar { grid-area: bar; display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.red { background: #ff5f56; } .dot.yellow { background: #ffbd2e; } .dot.green { background: #27c93f; }
+.title { margin-left: 12px; color: var(--mut); font-size: 13px; }
+
+#btns { grid-area: btns; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+#btns button {
+  font: inherit; font-size: 13px; cursor: pointer; padding: 5px 11px;
+  background: var(--panel); color: var(--mut); border: 1px solid var(--line); border-radius: 5px;
+}
+#btns button:hover, #btns button:focus-visible { color: var(--fg); border-color: var(--acc); outline: none; }
+
+#term { grid-area: term; overflow-y: auto; padding: 18px 22px 28px; cursor: text; min-height: 0; }
+#side { grid-area: side; display: none; }
+#app { position: relative; z-index: 1; }
+#hero { grid-area: hero; display: none; } #menubar { display: none; } #explorer { grid-area: explorer; display: none; } #statusbar { grid-area: status; display: none; }
+.blk-b.empty { display: none; }
+.ex-i { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 1px 0; }
+.ex-i.d1 { padding-left: 16px; } .ex-i.d2 { padding-left: 32px; } .ex-i.d3 { padding-left: 48px; }
+.ex-ic { color: var(--mut); }
+
+.ln { white-space: pre-wrap; word-break: break-word; min-height: 1.55em; }
+.ps1 { white-space: pre; }
+.ps1 .u { color: var(--acc); } .ps1 .p { color: var(--acc2); }
+#inrow { display: flex; align-items: baseline; }
+#cmd { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--fg); font: inherit; caret-color: var(--acc); }
+
+.err { color: var(--err); } .mut { color: var(--mut); } .acc { color: var(--acc); } .bold { font-weight: 700; }
+a { color: var(--acc); }
+a.cl { color: inherit; text-decoration: none; cursor: pointer; border-bottom: 1px dotted transparent; }
+a.cl:hover, a.cl:focus-visible { border-bottom-color: currentColor; outline: none; }
+.dir { color: var(--dir); font-weight: 700; } .exe { color: var(--exe); font-weight: 700; } .hid { color: var(--mut); }
+
+/* neofetch */
+.nf { display: flex; gap: 32px; margin: 4px 0 12px; flex-wrap: wrap; }
+.nf pre { color: var(--acc); line-height: 1.1; font-family: var(--font); font-size: 22px; align-self: center; }
+.nf .k { color: var(--acc); font-weight: 700; }
+.blocks { margin-top: 6px; display: flex; }
+.blocks i { display: inline-block; width: 22px; height: 14px; }
+.blocks .c1 { background: var(--b1); } .blocks .c2 { background: var(--b2); } .blocks .c3 { background: var(--b3); }
+.blocks .c4 { background: var(--b4); } .blocks .c5 { background: var(--b5); } .blocks .c6 { background: var(--b6); }
+
+/* статусы */
+.s-online { color: var(--online); } .s-idle { color: var(--idle); } .s-dnd { color: var(--dnd); } .s-offline { color: var(--offline); }
+.av { width: 40px; height: 40px; border-radius: 50%; vertical-align: middle; margin-right: 10px; }
+
+/* writeup внутри терминала */
+.md { max-width: 860px; margin: 8px 0 14px; padding: 4px 0 4px 14px; border-left: 2px solid var(--line); white-space: normal; }
+.md h1, .md h2, .md h3 { color: var(--acc); margin: 16px 0 8px; font-size: 16px; }
+.md h1 { font-size: 20px; }
+.md h1::before { content: "# "; color: var(--mut); } .md h2::before { content: "## "; color: var(--mut); } .md h3::before { content: "### "; color: var(--mut); }
+.md p, .md ul, .md ol, .md table, .md blockquote { margin: 8px 0; }
+.md ul, .md ol { padding-left: 22px; }
+.md code { background: var(--panel); border: 1px solid var(--line); padding: 0 5px; border-radius: 3px; font-family: var(--font); }
+.md pre { background: var(--panel); border: 1px solid var(--line); padding: 12px; border-radius: 4px; overflow-x: auto; margin: 10px 0; }
+.md pre code { background: none; border: 0; padding: 0; font-size: 13px; }
+.md blockquote { border-left: 3px solid var(--mut); padding-left: 10px; color: var(--mut); }
+.md td, .md th { border: 1px solid var(--line); padding: 4px 8px; }
+.md img { max-width: 100%; }
+
+/* боковая панель (используют некоторые темы) */
+.side-h { color: var(--mut); font-size: 12px; margin: 0 0 10px; }
+.side-srv { font-weight: 700; color: var(--fg); }
+.side-m { margin: 4px 0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-btn { display: inline-block; margin-top: 12px; padding: 6px 12px; border: 1px solid var(--acc); color: var(--acc); border-radius: 5px; text-decoration: none; font-size: 13px; }
+.side-btn:hover { background: var(--sel); }
+
+#term::-webkit-scrollbar { width: 8px; } #term::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+@media (max-width: 800px) {
+  body { padding: 0; font-size: 14px; }
+  #app { height: 100vh; height: 100dvh; border-radius: 0 !important; border: 0 !important; max-width: none !important;
+         grid-template-columns: 1fr !important; grid-template-rows: auto auto 1fr !important; grid-template-areas: "bar" "btns" "term" !important; }
+  #side, #hero, #explorer, #menubar, #statusbar { display: none !important; }
+  #btns { position: static !important; transform: none !important; }
+  #btns { flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto; }
+  #btns button { flex: none; }
+  #term { padding: 12px 12px 24px; }
+  .nf pre { display: none; }
+}
+
+.side-cmd { display: none; }

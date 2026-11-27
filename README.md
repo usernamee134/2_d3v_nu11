@@ -1,38 +1,50 @@
-# 2_d3v_nu11 — сайт CTF-команды
+# 2_d3v_nu11 — web shell
 
-Статический сайт, без бэкенда. Хостится на GitHub Pages.
+Сайт CTF-команды в виде терминала. Статика, без бэкенда, хостится на GitHub Pages.
 
-## Запуск локально
+## Локально
 ```bash
-python -m http.server 8000
-# открыть http://localhost:8000
+python -m http.server 8000   # → http://localhost:8000
 ```
 Через `file://` не работает (браузер блокирует fetch к JSON).
 
-## Как добавить райтап
-1. Положи `writeups/<slug>.md` (slug: только `a-z 0-9 _ -`)
-2. Добавь запись в `data/writeups.json`:
+## Структура
+```
+index.html         — разметка + CSP
+terminal.js        — шелл: виртуальная ФС, команды, автодополнение, Discord/Lanyard
+term.css           — базовые стили
+themes/pane.css    — дизайн (crt + tmux-панель справа)
+data/site.json     — слоган, about, CTFtime, запасной инвайт
+data/team.json     — ID сервера, участники (id, nick, bio, links)
+data/ctfs.json     — участия
+data/writeups.json — список райтапов
+writeups/*.md      — сами райтапы
+lib/               — marked + DOMPurify (локально, без CDN)
+```
+
+## Добавить райтап
+1. `writeups/<slug>.md` (slug: `a-z 0-9 _ -`)
+2. Строка в `data/writeups.json`:
 ```json
 { "slug": "ctfname-task", "title": "task", "ctf": "CTFName", "category": "pwn", "date": "2026-12-01", "author": "username" }
 ```
-Категории: `pwn web rev crypto forensics misc`. Картинки клади в `writeups/img/` и ссылайся `![](writeups/img/x.png)`.
+Категории: `pwn web rev crypto forensics misc`. Картинки → `writeups/img/`.
+Прямая ссылка на райтап: `https://<site>/#/writeups/<slug>.md`
 
-## Как добавить CTF
-Запись в `data/ctfs.json`:
+## Добавить CTF
 ```json
 { "name": "CTFName", "date": "2026-12-01", "place": 10, "total": 500, "points": 2000, "url": "https://ctftime.org/event/..." }
 ```
-Райтапы с тем же `ctf` автоматически линкуются в таблице.
 
-## Прочее
-- Слоган, CTFtime, текст join → `data/site.json`
-- Ники, био, ссылки → `data/team.json`
-- Live-статус: оба участника должны быть на сервере `discord.gg/lanyard`
+## Live-статус
+Оба участника должны быть на сервере `discord.gg/lanyard`. Без этого статус берётся из Discord-виджета.
 
 ## Безопасность
-- CSP в `index.html`: только свои скрипты, запросы только к discord.com и api.lanyard.rest
-- Внешние данные выводятся через `textContent`, markdown — через DOMPurify
-- Библиотеки (`lib/`) лежат локально, без CDN
-- Защита от iframe-встраивания
-- Никаких токенов/вебхуков в коде. **Включите 2FA на GitHub и Discord.**
-- Если добавляете внешние картинки/API — обновите CSP в `index.html`
+- CSP: только свои скрипты, запросы только к discord.com и api.lanyard.rest
+- Ввод и данные из API выводятся через `textContent`, без `eval`
+- Markdown → DOMPurify; грузятся только райтапы из `writeups.json`
+- Файловая система виртуальная, deep-link принимает только `#/writeups/<slug>.md`
+- Защита от iframe-встраивания; секретов в коде нет
+- **2FA на GitHub и Discord обязательна**
+
+Старая версия сайта (вкладки) — в первом коммите истории.

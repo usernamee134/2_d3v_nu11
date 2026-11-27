@@ -1,0 +1,30 @@
+/* --- общая crt-база (фон как был) --- */
+:root{--page:#070a08;--bg:transparent;--panel:#0f1511;--line:#1f2a22;--fg:#b9dcc0;--mut:#5d7563;--acc:#8fe3a4;--acc2:#a7c7ff;--dir:#a7c7ff;--exe:#8fe3a4;--err:#ff8a80;--sel:rgba(143,227,164,.2);--radius:0}
+body{padding:0;font-size:17px;background:radial-gradient(ellipse at 50% 40%,#101912 0%,#070a08 75%)}
+#app{max-width:none;height:100vh;border:0;background:transparent}
+#app::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(0,0,0,.75);background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+.bar{display:none}
+#btns{justify-content:center;border:0;padding:18px 10px 4px;gap:4px}
+#btns button{background:none;border:0;color:var(--mut);padding:2px 6px}
+#btns button::before{content:"[";color:var(--line)} #btns button::after{content:"]";color:var(--line)}
+#btns button:hover{color:var(--acc)}
+#term{width:min(900px,100%);justify-self:center;padding:26px 28px 40px}
+#term::-webkit-scrollbar{width:0}
+.nf{margin:2px 0 10px}
+.md pre,.md code{background:rgba(255,255,255,.03)}
+.srow{margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-btn{display:inline-block;margin-top:6px;color:var(--acc);text-decoration:none;border:0;padding:0}
+.side-btn:hover{background:none;text-decoration:underline}
+.sbox-t{font-weight:400}
+
+#app{grid-template-columns:1fr 380px;grid-template-rows:auto 1fr auto;grid-template-areas:"btns btns" "term side" "status status"}
+#term{width:auto;justify-self:stretch;padding:24px 34px}
+#side{display:block;border-left:1px solid var(--acc);padding:24px 22px;overflow-y:auto;font-size:14px;opacity:.95}
+.side-cmd{display:block;margin-bottom:18px}
+.sbox{margin:0 0 16px}
+.sbox-t{font-size:14px;color:var(--mut);margin-bottom:2px}
+.sbox-t::before{content:"# "}
+#statusbar{display:flex;justify-content:space-between;padding:3px 14px;background:#132017;color:var(--fg);font-size:13px}
+#statusbar div{display:flex;gap:18px}
+#statusbar div:first-child::before{content:"[2_d3v_nu11] 0:2sh*  1:status";color:var(--acc)}
+.side-cmd div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
