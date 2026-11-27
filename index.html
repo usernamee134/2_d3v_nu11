@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Защита: скрипты/стили только свои, запросы только к Discord и Lanyard, никаких inline-скриптов -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com https://i.scdn.co; connect-src 'self' https://discord.com https://api.lanyard.rest; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>2_d3v_nu11 // CTF team</title>
+  <meta name="description" content="2_d3v_nu11 — CTF team. pwn / reverse / web. Writeups, results, join us.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="win">
+    <div class="bar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="title" id="win-title">root@2_d3v_nu11: ~</span>
+    </div>
+
+    <nav id="nav">
+      <a href="#home" data-route="home">./home</a>
+      <a href="#team" data-route="team">cat team</a>
+      <a href="#writeups" data-route="writeups">ls writeups/</a>
+      <a href="#ctfs" data-route="ctfs">./ctfs</a>
+      <a href="#join" data-route="join">./join</a>
+    </nav>
+
+    <main class="c">
+      <!-- ./home -->
+      <section id="page-home" class="page">
+<pre class="logo" aria-label="2_d3v_nu11">██████╗         ██████╗ ██████╗ ██╗   ██╗        ███╗   ██╗██╗   ██╗ ██╗ ██╗
+╚════██╗        ██╔══██╗╚════██╗██║   ██║        ████╗  ██║██║   ██║███║███║
+ █████╔╝        ██║  ██║ █████╔╝██║   ██║        ██╔██╗ ██║██║   ██║╚██║╚██║
+██╔═══╝         ██║  ██║ ╚═══██╗╚██╗ ██╔╝        ██║╚██╗██║██║   ██║ ██║ ██║
+███████╗███████╗██████╔╝██████╔╝ ╚████╔╝ ███████╗██║ ╚████║╚██████╔╝ ██║ ██║
+╚══════╝╚══════╝╚═════╝ ╚═════╝   ╚═══╝  ╚══════╝╚═╝  ╚═══╝ ╚═════╝  ╚═╝ ╚═╝</pre>
+        <h1 class="logo-mobile">2_d3v_nu11</h1>
+        <div id="term"></div>
+
+        <div class="grid">
+          <div class="card" id="server-card">
+            <h4>// discord.server</h4>
+            <div class="mut">loading...</div>
+          </div>
+          <div class="card member-card" data-idx="0"><h4>// member[0]</h4><div class="mut">loading...</div></div>
+          <div class="card member-card" data-idx="1"><h4>// member[1]</h4><div class="mut">loading...</div></div>
+        </div>
+      </section>
+
+      <!-- cat team -->
+      <section id="page-team" class="page" hidden>
+        <div class="ln"><span class="prompt">root@2_d3v_nu11:<b>~</b>$</span> cat team/*</div>
+        <div class="grid two" id="team-grid"></div>
+      </section>
+
+      <!-- ls writeups/ -->
+      <section id="page-writeups" class="page" hidden>
+        <div class="ln"><span class="prompt">root@2_d3v_nu11:<b>~/writeups</b>$</span> ls -la --filter=<span id="flt-cur">all</span></div>
+        <div class="flt" id="flt"></div>
+        <table class="tbl">
+          <thead><tr><th>cat</th><th>date</th><th>ctf / task</th><th class="hide-sm">author</th></tr></thead>
+          <tbody id="wu-list"></tbody>
+        </table>
+      </section>
+
+      <!-- writeup view -->
+      <section id="page-writeup" class="page" hidden>
+        <div class="ln"><span class="prompt">root@2_d3v_nu11:<b>~/writeups</b>$</span> cat <span id="wu-file"></span></div>
+        <a href="#writeups" class="back">&lt;- cd ..</a>
+        <article id="wu-body" class="md"></article>
+      </section>
+
+      <!-- ./ctfs -->
+      <section id="page-ctfs" class="page" hidden>
+        <div class="ln"><span class="prompt">root@2_d3v_nu11:<b>~/ctfs</b>$</span> ./ctfs --list</div>
+        <table class="tbl">
+          <thead><tr><th>ctf</th><th>date</th><th>place</th><th>pts</th><th class="hide-sm">writeups</th></tr></thead>
+          <tbody id="ctf-list"></tbody>
+        </table>
+        <div id="ctftime-link"></div>
+      </section>
+
+      <!-- ./join -->
+      <section id="page-join" class="page" hidden>
+        <div class="ln"><span class="prompt">root@2_d3v_nu11:<b>~</b>$</span> ./join --help</div>
+        <div class="out" id="join-text"></div>
+        <div id="join-btn"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="mut">// 2_d3v_nu11 · <span id="year"></span> · no cookies, no trackers</footer>
+
+  <script src="lib/marked.min.js"></script>
+  <script src="lib/purify.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
