@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com https://i.scdn.co; connect-src 'self' https://discord.com https://api.lanyard.rest; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>2_d3v_nu11 // shell</title>
+  <meta name="description" content="2_d3v_nu11 — CTF team. pwn / reverse / web. Writeups, results, join us.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="term.css">
+  <link rel="stylesheet" href="themes/pane.css">
+</head>
+<body>
+  <div id="app">
+    <div id="menubar"></div>
+    <section id="hero"></section>
+    <aside id="explorer"></aside>
+    <header class="bar">
+      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+      <span class="title" id="title">guest@2_d3v_nu11: ~</span>
+    </header>
+    <nav id="btns" aria-label="quick commands"></nav>
+    <main id="term">
+      <div id="out" aria-live="polite"></div>
+      <div id="inrow">
+        <span id="ps1" class="ps1"></span>
+        <input id="cmd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="command">
+      </div>
+    </main>
+    <aside id="side"></aside>
+    <footer id="statusbar"></footer>
+  </div>
+  <noscript>This site is a terminal and needs JavaScript. Discord: ask us directly.</noscript>
+  <script src="lib/marked.min.js"></script>
+  <script src="lib/purify.min.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

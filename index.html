@@ -3,37 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com https://i.scdn.co; connect-src 'self' https://discord.com https://api.lanyard.rest; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.discordapp.com; connect-src 'self' https://discord.com https://api.lanyard.rest; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>2_d3v_nu11 // shell</title>
+  <title>2_d3v_nu11 — CTF team</title>
   <meta name="description" content="2_d3v_nu11 — CTF team. pwn / reverse / web. Writeups, results, join us.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="term.css">
-  <link rel="stylesheet" href="themes/pane.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <div id="app">
-    <div id="menubar"></div>
-    <section id="hero"></section>
-    <aside id="explorer"></aside>
-    <header class="bar">
-      <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-      <span class="title" id="title">guest@2_d3v_nu11: ~</span>
-    </header>
-    <nav id="btns" aria-label="quick commands"></nav>
-    <main id="term">
-      <div id="out" aria-live="polite"></div>
-      <div id="inrow">
-        <span id="ps1" class="ps1"></span>
-        <input id="cmd" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="command">
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#">2_d3v_nu11</a>
+      <nav class="nav" aria-label="sections">
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#ctfs">CTFs</a>
+        <a href="#writeups">Writeups</a>
+        <a class="btn btn-sm join-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Join</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap">
+        <p class="kicker">CTF team · est. 2026</p>
+        <h1>2_d3v_nu11</h1>
+        <p class="tagline" id="tagline"></p>
+        <div class="hero-actions">
+          <a class="btn join-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Join our Discord</a>
+          <a class="btn btn-ghost" href="#writeups">Read writeups</a>
+        </div>
+        <ul class="stats" id="stats"></ul>
       </div>
-    </main>
-    <aside id="side"></aside>
-    <footer id="statusbar"></footer>
-  </div>
-  <noscript>This site is a terminal and needs JavaScript. Discord: ask us directly.</noscript>
+    </section>
+
+    <section id="about" class="sec">
+      <div class="wrap">
+        <h2>About</h2>
+        <div id="about-text" class="about"></div>
+      </div>
+    </section>
+
+    <section id="team" class="sec">
+      <div class="wrap">
+        <h2>Team</h2>
+        <div id="team-list" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="ctfs" class="sec">
+      <div class="wrap">
+        <h2>CTFs</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Event</th><th>Date</th><th>Place</th><th>Points</th></tr></thead>
+            <tbody id="ctf-list"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="writeups" class="sec">
+      <div class="wrap">
+        <h2>Writeups</h2>
+        <div id="filters" class="filters" role="group" aria-label="filter by category"></div>
+        <ul id="wu-list" class="wu-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <main id="article" hidden>
+    <div class="wrap">
+      <a class="back" href="#writeups">← back to writeups</a>
+      <p class="meta" id="wu-meta"></p>
+      <article id="wu-body" class="md"></article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <span>© 2026 2_d3v_nu11</span>
+      <a href="shell.html">terminal version</a>
+    </div>
+  </footer>
+
+  <noscript><p class="wrap">This site needs JavaScript to load team data.</p></noscript>
   <script src="lib/marked.min.js"></script>
   <script src="lib/purify.min.js"></script>
-  <script src="terminal.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

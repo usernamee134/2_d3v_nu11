@@ -1,6 +1,6 @@
-# 2_d3v_nu11 — web shell
+# 2_d3v_nu11
 
-Сайт CTF-команды в виде терминала. Статика, без бэкенда, хостится на GitHub Pages.
+Сайт CTF-команды: обычная страница (красно-чёрная) + терминальная версия в `shell.html`. Статика, без бэкенда, хостится на GitHub Pages.
 
 ## Локально
 ```bash
@@ -10,7 +10,9 @@ python -m http.server 8000   # → http://localhost:8000
 
 ## Структура
 ```
-index.html         — разметка + CSP
+index.html         — основной сайт (разметка + CSP)
+site.js / site.css — логика и стили основного сайта
+shell.html         — терминальная версия (v2)
 terminal.js        — шелл: виртуальная ФС, команды, автодополнение, Discord/Lanyard
 term.css           — базовые стили
 themes/pane.css    — дизайн (crt + tmux-панель справа)
@@ -29,7 +31,7 @@ lib/               — marked + DOMPurify (локально, без CDN)
 { "slug": "ctfname-task", "title": "task", "ctf": "CTFName", "category": "pwn", "date": "2026-12-01", "author": "username" }
 ```
 Категории: `pwn web rev crypto forensics misc`. Картинки → `writeups/img/`.
-Прямая ссылка на райтап: `https://<site>/#/writeups/<slug>.md`
+Прямая ссылка на райтап: `https://<site>/#/writeups/<slug>` (в терминале: `shell.html#/writeups/<slug>.md`)
 
 ## Добавить CTF
 ```json
