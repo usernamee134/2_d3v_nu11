@@ -134,6 +134,32 @@ function renderTeam() {
   }));
 }
 
+function ordinal(n) {
+  const s = n % 100 >= 11 && n % 100 <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th";
+  return `${n}${s}`;
+}
+function placeCell(c) {
+  const p = Number(c.place), t = Number(c.total);
+  if (!Number.isInteger(p) || p < 1) return el("td", { class: "num", text: "—" });
+  return el("td", { class: "place" },
+    el("b", { class: p <= 3 ? "podium" : "", text: ordinal(p) }),
+    Number.isInteger(t) && t > 0 ? el("span", { class: "of", text: ` of ${t}` }) : null);
+}
+
+function renderRating() {
+  const r = S.site.rating;
+  const box = $("rating");
+  const ok = (v) => Number.isFinite(Number(v)) && Number(v) > 0;
+  if (!r || !ok(r.global)) { box.hidden = true; return; }
+  const items = [[`#${r.global}`, "global"]];
+  if (ok(r.country)) items.push([`#${r.country}`, String(r.country_name || "country")]);
+  if (ok(r.points)) items.push([String(r.points), "rating pts"]);
+  const src = el("p", { class: "rating-src" }, `CTFtime ${r.year || ""} · `,
+    S.site.ctftime ? ext("profile →", S.site.ctftime) : "");
+  box.replaceChildren(el("ul", {}, ...items.map(([n, k]) => el("li", {}, el("b", { text: n }), el("span", { text: k })))), src);
+  box.hidden = false;
+}
+
 function renderCtfs() {
   const rows = [...S.ctfs].sort(byDateDesc);
   if (!rows.length) {
@@ -143,7 +169,7 @@ function renderCtfs() {
   $("ctf-list").replaceChildren(...rows.map((c) => el("tr", {},
     el("td", {}, c.url ? ext(String(c.name), c.url) : String(c.name)),
     el("td", { class: "num", text: String(c.date || "") }),
-    el("td", { class: "num", text: c.place ? (c.total ? `${c.place} / ${c.total}` : String(c.place)) : "—" }),
+    placeCell(c),
     el("td", { class: "num", text: c.points != null ? String(c.points) : "—" }))));
 }
 
@@ -223,7 +249,7 @@ async function boot() {
   S.ctfs = Array.isArray(ctfs) ? ctfs : [];
   S.writeups = (Array.isArray(writeups) ? writeups : []).filter((w) => w && isSlug(w.slug) && w.title);
 
-  renderAbout(); renderJoin(); renderStats(); renderTeam(); renderCtfs(); renderFilters(); renderWriteups();
+  renderAbout(); renderJoin(); renderRating(); renderStats(); renderTeam(); renderCtfs(); renderFilters(); renderWriteups();
   window.addEventListener("hashchange", route);
   route();
   loadDiscord();

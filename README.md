@@ -50,3 +50,11 @@ lib/               — marked + DOMPurify (локально, без CDN)
 - **2FA на GitHub и Discord обязательна**
 
 Старая версия сайта (вкладки) — в первом коммите истории.
+
+## Рейтинг CTFtime (плашка в шапке)
+Заполнить в `data/site.json` (пока `rating` нет — плашка скрыта):
+```json
+"ctftime": "https://ctftime.org/team/<id>",
+"rating": { "year": 2026, "global": 412, "country": 3, "country_name": "Ukraine", "points": 87.5 }
+```
+Цифры с CTFtime обновлять руками.
